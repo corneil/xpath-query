@@ -1,0 +1,94 @@
+[
+  {
+    "name": "net.sf.saxon.Configuration",
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true
+  },
+  {
+    "name": "net.sf.saxon.Version",
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true
+  },
+  {
+    "name": "net.sf.saxon.TransformerFactoryImpl",
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true
+  },
+  {
+    "name": "net.sf.saxon.jaxp.SaxonTransformerFactory",
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true
+  },
+  {
+    "name": "net.sf.saxon.lib.StandardErrorListener",
+    "allDeclaredConstructors": true
+  },
+  {
+    "name": "net.sf.saxon.lib.StandardURIResolver",
+    "allDeclaredConstructors": true
+  },
+  {
+    "name": "net.sf.saxon.lib.StandardEntityResolver",
+    "allDeclaredConstructors": true
+  },
+  {
+    "name": "net.sf.saxon.lib.StandardModuleURIResolver",
+    "allDeclaredConstructors": true
+  },
+  {
+    "name": "net.sf.saxon.lib.StandardUnparsedTextResolver",
+    "allDeclaredConstructors": true
+  },
+  {
+    "name": "net.sf.saxon.serialize.MessageWarner",
+    "allDeclaredConstructors": true
+  },
+  {
+    "name": "net.sf.saxon.functions.registry.XPath31FunctionSet",
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true
+  },
+  {
+    "name": "net.sf.saxon.functions.registry.XPath30FunctionSet",
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true
+  },
+  {
+    "name": "net.sf.saxon.functions.registry.XPath20FunctionSet",
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true
+  },
+  {
+    "name": "net.sf.saxon.functions.registry.XSLT30FunctionSet",
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true
+  },
+  {
+    "name": "net.sf.saxon.functions.registry.MathFunctionSet",
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true
+  },
+  {
+    "name": "net.sf.saxon.functions.registry.MapFunctionSet",
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true
+  },
+  {
+    "name": "net.sf.saxon.functions.registry.ArrayFunctionSet",
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true
+  },
+  {
+    "name": "net.sf.saxon.event.ReceivingContentHandler",
+    "allDeclaredConstructors": true
+  },
+  {
+    "name": "com.sun.org.apache.xerces.internal.jaxp.SAXParserFactoryImpl",
+    "allDeclaredConstructors": true
+  },
+  {
+    "name": "com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderFactoryImpl",
+    "allDeclaredConstructors": true
+  }
+]

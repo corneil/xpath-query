@@ -1,0 +1,116 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'org.gradlex.extra-java-module-info' version '1.9'
+    id 'org.graalvm.buildtools.native' version '0.11.1'
+}
+
+group = 'com.github.corneil.xpath_query'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+        vendor = JvmVendorSpec.GRAAL_VM
+    }
+}
+
+application {
+    mainModule = 'xpath.query.main'
+    mainClass = 'com.github.corneil.xpath_query.XPathCliApp'
+}
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'info.picocli:picocli:4.7.7'
+    annotationProcessor 'info.picocli:picocli-codegen:4.7.7'
+    implementation 'net.sf.saxon:Saxon-HE:13.0'
+    testImplementation platform('org.junit:junit-bom:6.0.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+compileJava {
+    options.compilerArgs += ["-Aproject=${project.group}/${project.name}"]
+}
+
+test {
+    useJUnitPlatform()
+}
+
+extraJavaModuleInfo {
+    failOnMissingModuleInfo = false
+    knownModule('org.xmlresolver:xmlresolver', 'org.xmlresolver.xmlresolver')
+    module('net.sf.saxon:Saxon-HE', 'net.sf.saxon') {
+        exportAllPackages()
+        requireAllDefinedDependencies()
+        requires('java.xml')
+    }
+}
+
+def profile = file('src/pgo-profiles/default.iprof')
+graalvmNative {
+    binaries {
+        main {
+            imageName = 'xpath-query'
+            mainClass = 'com.github.corneil.xpath_query.XPathCliApp'
+            sharedLibrary = false
+            verbose = true
+            fallback = false
+            buildArgs.addAll(
+                    '--no-fallback',
+                    '-H:+UnlockExperimentalVMOptions',
+                    '--enable-url-protocols=http,https',
+                    '-H:+ReportExceptionStackTraces',
+                    '--gc=G1',
+                    '--future-defaults=all',
+                    '-march=native',
+                    '-R:MaxHeapSize=1g'
+            )
+
+            if (project.hasProperty('pgoInstrument')) {
+                buildArgs.add('--pgo-instrument')
+            } else if (profile.exists()) {
+                buildArgs.add("--pgo=${profile.absolutePath}")
+            } else {
+                buildArgs.add('--pgo')
+            }
+        }
+    }
+    metadataRepository {
+        enabled = true
+    }
+    toolchainDetection = true
+}
+if(profile.exists()) {
+    nativeCompile.inputs.files(profile)
+}
+
+tasks.register('installNative', Copy) {
+    dependsOn('nativeCompile')
+    def homeDir = System.getProperty("user.home")
+    destinationDir = file("$homeDir/.local/bin")
+    from(nativeCompile.outputs.files)
+    doLast {
+        nativeCompile.outputs.files.asFileTree.files.each { file ->
+            def filePath = file.absolutePath.contains(projectDir.absolutePath) ? (file.path - projectDir.path).substring(1) : file.path
+            logger.lifecycle("$path:copied $filePath to $destinationDir")
+        }
+    }
+}
+
+tasks.register('instrumentNative', Exec) {
+    outputs.files(file(profile))
+    inputs.files(file('build/native/nativeCompile/xpath-query'))
+    commandLine('build/native/nativeCompile/xpath-query', 'distinct-values(//field/@dataType)', '-f', 'src/test/resources/sap-dictionary.xml')
+    doLast {
+        def defaultProfile = file('default.iprof')
+        project.copy {
+            into (profile.parentFile)
+            from(defaultProfile)
+        }
+        logger.lifecycle("$path:copied:$defaultProfile to $profile")
+    }
+}

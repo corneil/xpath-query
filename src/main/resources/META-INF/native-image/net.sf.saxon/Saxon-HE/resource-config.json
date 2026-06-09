@@ -1,0 +1,14 @@
+{
+  "resources": {
+    "includes": [
+      {"pattern": "net/sf/saxon/data/.*"},
+      {"pattern": "org/xmlresolver/.*\\.xml"},
+      {"pattern": "org/xmlresolver/.*\\.rng"},
+      {"pattern": "org/xmlresolver/.*\\.dtd"},
+      {"pattern": "org/xmlresolver/.*\\.xsd"},
+      {"pattern": "org/xmlresolver/.*\\.properties"},
+      {"pattern": "META-INF/services/.*"}
+    ]
+  },
+  "bundles": []
+}
