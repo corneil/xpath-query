@@ -23,7 +23,7 @@ public class XPathProcessor {
         this.serializerIndent = serializerIndent;
     }
 
-    private String serializerMethod = "xml";
+    private String serializerMethod = "adaptive";
     private Boolean serializerIndent = true;
 
     void evaluateXPath(String xpath, List<File> files, String context, PrintStream output) throws Exception {
@@ -43,9 +43,6 @@ public class XPathProcessor {
 
             XdmValue result = selector.evaluate();
             writeResult(serializer, output, result);
-        }
-        if(serializerMethod != "text") {
-            output.println();
         }
     }
 
@@ -73,8 +70,9 @@ public class XPathProcessor {
             if (item instanceof XdmNode) {
                 serializer.serializeNode((XdmNode) item);
             } else {
-                output.println(item.getStringValue());
+                output.print(item.getStringValue());
             }
+            output.println();
         }
     }
 }

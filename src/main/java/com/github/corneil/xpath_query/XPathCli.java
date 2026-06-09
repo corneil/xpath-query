@@ -41,8 +41,8 @@ public class XPathCli implements Callable<Integer> {
     @Option(names = {
         "-m",
         "--method"
-    }, required = false, paramLabel = "<serialization-method>", defaultValue = "text", description = "Serialization method. One of: xml, html, xhtml, text, json, adaptive")
-    private String serializeMethod = "text";
+    }, required = false, paramLabel = "<serialization-method>", defaultValue = "adaptive", description = "Serialization method. One of: xml, html, xhtml, text, json, adaptive")
+    private String serializeMethod = "adaptive";
 
     @Option(names = {"-p", "--pretty"}, description = "Pretty print")
     private Boolean prettyPrint = false;
